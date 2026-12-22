@@ -4,6 +4,11 @@ The IMSA database (`output/imsa.duckdb`) provides comprehensive racing data from
 2021-2025. This guide documents the schema so downstream agents (human or
 automated) can reason about the data without reverse-engineering the SQL pipeline.
 
+## Development
+
+Run tools inside `nix develop`; `just verify` is the pre-push gate (verbs are
+listed in README.md). DuckDB is pinned to 1.x by `flake.lock`.
+
 ## Quick Start
 
 **Start with the `seasons` table** for a high-level overview of all sessions,

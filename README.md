@@ -222,6 +222,24 @@ Maps chassis names to homologation categories.
 
 ## Usage
 
+### Development
+
+`nix develop` (or `direnv allow`) provides the pinned Ruby, DuckDB, `just` and `hf`.
+
+| Command | What it does |
+|---------|--------------|
+| `just dev` | Rebuild `output/imsa.duckdb` and open it in the DuckDB shell |
+| `just build` | Hermetic Nix build of the database into `result/` |
+| `just check` | Static checks |
+| `just test` | Unit tests, database build, database tests and data lints |
+| `just verify` | `check` + `test`; run before pushing |
+| `just ci` | What CI runs: `verify`, `nix flake check`, `build` |
+| `just format` / `just lock` | Format Nix and the justfile / lock new flake inputs |
+
+`just build` uses the `tracks.jsonl` pinned in `flake.lock` (bump it with
+`nix flake update track-atlas`); the Rake tasks fetch the latest one. DuckDB is
+pinned to 1.x: the SQL does not run on 2.0 yet.
+
 ### Import Data
 
 ```bash
