@@ -36,17 +36,19 @@ test-unit:
 # Tests and data lints against output/imsa.duckdb.
 [private]
 test-database:
-    ruby test_database.rb
-    ruby lint/check_data_quality.rb
-    ruby lint/check_drivers.rb
+    rake verify_database
 
 # Full local pre-push gate.
 verify: check test
 
-# Everything CI runs.
-ci: verify
+# What CI runs: the flake checks build the database (the default package) and
+# run the same static checks and tests as `verify`, each once.
+ci:
     nix flake check --keep-going --print-build-logs
-    just build
+
+# Build the Observable dashboard into pages/dist (needs output/imsa.duckdb).
+dashboard:
+    cd pages && npm ci && npm run build
 
 # Format sources in place.
 format:

@@ -1,8 +1,8 @@
 name: Deploy to GitHub Pages
 
+# Manual only: the dashboard build needs a database this workflow does not make,
+# so it cannot succeed as it stands.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -21,27 +21,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18.0.0
         with:
-          node-version: "20"
-          cache: "npm"
-          cache-dependency-path: pages/package-lock.json
-
-      - name: Install DuckDB
-        run: |
-          wget -q https://github.com/duckdb/duckdb/releases/latest/download/duckdb_cli-linux-amd64.zip
-          unzip duckdb_cli-linux-amd64.zip
-          sudo mv duckdb /usr/local/bin/
-          chmod +x /usr/local/bin/duckdb
-
-      - name: Install dependencies
-        working-directory: pages
-        run: npm ci
+          name: tobi-cache
+          skipPush: true
 
       - name: Build Observable Framework
-        working-directory: pages
-        run: npm run build
+        run: nix develop -c just dashboard
 
       - name: Setup Pages
         uses: actions/configure-pages@v4

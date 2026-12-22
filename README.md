@@ -233,8 +233,11 @@ Maps chassis names to homologation categories.
 | `just check` | Static checks |
 | `just test` | Unit tests, database build, database tests and data lints |
 | `just verify` | `check` + `test`; run before pushing |
-| `just ci` | What CI runs: `verify`, `nix flake check`, `build` |
+| `just ci` | What CI runs: `nix flake check`, which builds the database and runs every check and test once |
 | `just format` / `just lock` | Format Nix and the justfile / lock new flake inputs |
+
+`rake publish` (also the weekly import) uploads only after the database tests and
+data lints pass.
 
 `just build` uses the `tracks.jsonl` pinned in `flake.lock` (bump it with
 `nix flake update track-atlas`); the Rake tasks fetch the latest one. DuckDB is

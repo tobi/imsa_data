@@ -139,6 +139,9 @@
             '';
           };
 
+          # Just enough to start `just ci`; the checks bring their own tools.
+          devShells.ci = pkgs.mkShell { packages = [ pkgs.just ]; };
+
           devShells.default = pkgs.mkShell {
             packages =
               staticTools
