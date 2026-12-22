@@ -206,6 +206,13 @@ task :test do
   sh "ruby test_plackett_luce.rb"
 end
 
+desc "Database tests and data lints against output/imsa.duckdb"
+task :verify_database do
+  sh "ruby test_database.rb"
+  sh "ruby lint/check_data_quality.rb"
+  sh "ruby lint/check_drivers.rb"
+end
+
 desc "Run database linting checks"
 task :lint do
   sh "ruby lint/check_database.rb"
@@ -236,8 +243,8 @@ task :clean do
 end
 
 
-desc "Publish the database to Hugging Face"
-task publish: "db:update" do
+desc "Publish the database to Hugging Face, if it passes verification"
+task publish: ["db:update", :verify_database] do
   FileUtils.mkdir_p("#{OUTPUT_DIR}/hf")
   cd "#{OUTPUT_DIR}/hf" do
     cp "#{OUTPUT_DIR}/drivers.csv", "."

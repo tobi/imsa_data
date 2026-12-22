@@ -29,6 +29,8 @@ jobs:
       - name: Run import task
         run: nix develop --no-write-lock-file -c ruby import.rb
 
+      # `rake publish` uploads only after the database tests and data lints pass;
+      # a failure also skips the commit below.
       - name: Publish to Hugging Face
         env:
           HUGGINGFACE_TOKEN: ${{ secrets.HUGGINGFACE_TOKEN }}
