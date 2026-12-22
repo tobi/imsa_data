@@ -149,7 +149,6 @@
               ++ [
                 pkgs.curl
                 pkgs.git
-                pkgs.nodejs_22 # pages/ dashboard (`rake dashboard:*`)
                 pkgs.python3Packages.huggingface-hub # `hf`, for `rake publish`
                 pkgs.secretspec
               ];

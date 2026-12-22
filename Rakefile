@@ -204,6 +204,8 @@ desc "Run all tests"
 task :test do
   sh "ruby test_database.rb"
   sh "ruby test_plackett_luce.rb"
+  sh "ruby test_driver_normalization.rb"
+  sh "ruby test_weather_import.rb"
 end
 
 desc "Database tests and data lints against output/imsa.duckdb"
@@ -252,17 +254,5 @@ task publish: ["db:update", :verify_database] do
     cp "#{OUTPUT_DIR}/imsa.duckdb", "."
     cp "#{OUTPUT_DIR}/../README.hf.md", "README.md"
     sh "hf upload tobil/imsa . --repo-type dataset"
-  end
-end
-
-namespace :dashboard do
-  desc "Build the Observable Framework dashboard"
-  task :build => "db:update" do
-    Dir.chdir("pages") { sh "npm run build" }
-  end
-
-  desc "Start the Observable Framework dev server"
-  task :dev do
-    Dir.chdir("pages") { exec "npm run dev" }
   end
 end

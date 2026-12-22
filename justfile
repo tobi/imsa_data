@@ -19,8 +19,8 @@ check:
     nixfmt --check flake.nix
     just --fmt --check --unstable
     for f in Rakefile *.rb lib/*.rb lint/*.rb scripts/*.rb; do ruby -c "$f" >/dev/null; done
-    for f in *.json data/series.json data/*/*/events.json pages/*.json; do jq empty "$f"; done
-    shellcheck --severity=error pages/src/data/*.sh skills/imsa/*.sh .pi/skills/*/*.sh
+    for f in *.json data/series.json data/*/*/events.json; do jq empty "$f"; done
+    shellcheck --severity=error skills/imsa/*.sh .pi/skills/*/*.sh
     actionlint .github/workflows/*.yml
 
 # Runtime tests. Rebuilds output/ from data/; fetches the latest track-atlas.
@@ -37,6 +37,7 @@ test-unit:
 [private]
 test-database:
     rake verify_database
+    duckdb -readonly output/imsa.duckdb < scripts/data_quality_summary.sql
 
 # Full local pre-push gate.
 verify: check test
@@ -45,10 +46,6 @@ verify: check test
 # run the same static checks and tests as `verify`, each once.
 ci:
     nix flake check --keep-going --print-build-logs
-
-# Build the Observable dashboard into pages/dist (needs output/imsa.duckdb).
-dashboard:
-    cd pages && npm ci && npm run build
 
 # Format sources in place.
 format:
