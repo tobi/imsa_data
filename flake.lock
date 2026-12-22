@@ -1,0 +1,45 @@
+{
+  "nodes": {
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1795911899,
+        "narHash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixpkgs": "nixpkgs",
+        "track-atlas": "track-atlas"
+      }
+    },
+    "track-atlas": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797955632,
+        "narHash": "sha256-7k+9zY+nZErAJykv8M3PZl7Jg6khLneKLFUBnSNG6tw=",
+        "ref": "refs/heads/main",
+        "rev": "28bbe4258945d99161b319f716efc5d1127f378c",
+        "shallow": true,
+        "type": "git",
+        "url": "https://github.com/tobi/track-atlas"
+      },
+      "original": {
+        "shallow": true,
+        "type": "git",
+        "url": "https://github.com/tobi/track-atlas"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

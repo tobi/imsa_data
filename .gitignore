@@ -18,3 +18,8 @@ data/track-atlas/
 
 # Personal Claude Code permission grants — machine-local by convention
 .claude/settings.local.json
+
+# Nix
+.direnv/
+result
+result-*
