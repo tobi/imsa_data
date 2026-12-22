@@ -83,6 +83,8 @@ namespace :db do
       duckdb.write(script)
     end
 
+    abort("Database SQL failed") unless $?.success?
+
     # Phase 2: Compute skill ratings (Plackett-Luce: multiplayer + confidence,
     # two pools = overall license-seeded + within-tier peer; time-aware sigma
     # widening + field-median-anchored elo). Pure Ruby + duckdb CLI -- no uv/Python.
@@ -99,6 +101,7 @@ namespace :db do
       IO.popen("duckdb #{OUTPUT_DIR}/imsa.duckdb", "w") do |duckdb|
         duckdb.write(elo_commands)
       end
+      abort("Rating SQL failed") unless $?.success?
     end
 
     Rake::Task[:lint].invoke
